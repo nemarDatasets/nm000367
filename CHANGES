@@ -1,8 +1,7 @@
 1.0.3 2026-10-30
 
   - sub-2 and sub-8 channels.tsv: every channel marked bad (status, status_description): the series have no low-
-    frequency LFP and are 100-200x smaller than the same patients' microwire LFP in nm000368. Signal values
-    unchanged.
+    frequency LFP and are far smaller than in the other 14 participants. Signal values unchanged.
   - README: the published text is kept unchanged; a paragraph added after the events description explains that
     each of the 7,200 trial rows has a ttl row at the same onset, and a new section "Amplitude check: sub-2 and
     sub-8" gives the evidence for the bad marks.
