@@ -33,13 +33,9 @@ Relation to other releases: the article states that 19 of its 22 participants co
 "for whom we previously published single-neuron but not field potential data". Those single-neuron data
 are on DANDI as Dandiset 000207 (spike times only, no continuous signal). This release (16 participants)
 is the first public release of the field potentials.
-Same participants in other releases: the NWB file identifiers carry the lab patient code (e.g. P62CS, TWH101;
-column lab_patient_code of participants.tsv). Where the same code appears in another public release with the same
-age and sex, participants.tsv names that subject (column same_participant_in): 9 of the 16 participants were also
-recorded in the Sternberg working-memory task of DANDI 000673 (Daume et al. 2024; NEMAR nm000368), and sub-8 (P62CS) also took part
-in the movie-watching study DANDI 000623 (NEMAR nm000357, sub-CS62). These are different tasks and recordings,
-not duplicates. One code (TWH116 here, P116TWH in DANDI 000673) has a different age and sex in the two releases
-and is not linked.
+Same participants in other releases: some participants also took part in other public studies of the same group, among
+them the Sternberg working-memory task of DANDI 000673 (Daume et al. 2024; NEMAR nm000368). These are different tasks
+and recordings, not duplicates.
 
 Ethics
 ------
@@ -105,6 +101,13 @@ The movie clips are not distributed (copyright); the authors' README gives a dow
 (https://github.com/rutishauserlab/cogboundary-phasepre-release-NWB). The NWB OpticalSeries
 stimulus/presentation/ExternalVideos is a 200 x 50 x 50 x 3 placeholder ("Please contact authors for clips").
 
+Updated in version 1.0.3 by the depositors of this NEMAR copy (the published text above is kept unchanged; this note extends the events description):
+
+Every trial row (all 7,200: 1,440 encoding, 2,880 scene_recognition, 2,880 time_discrimination) has a ttl row at
+exactly the same onset: the NWB trial tables start each trial at its TTL. The two are separate source streams and
+both are kept, so an analysis that epochs on every events.tsv row counts each trial twice. Select rows by
+trial_type (e.g. exclude `ttl`) before epoching.
+
 Coordinates
 -----------
 electrodes.tsv gives the x, y, z of the NWB electrodes table in mm. The article states that electrode
@@ -118,20 +121,17 @@ Cohort (Zheng et al. 2024, Methods and Supplementary Table 1): 22 patients with 
 epilepsy (13 female; mean age 39 +/- 16 years) implanted with Behnke-Fried hybrid depth electrodes for seizure
 monitoring at Toronto Western Hospital and Cedars-Sinai Medical Center; 19 of them were already in Zheng et al.
 2022. This release contains 16 of the 22 (one recording each, recorded in 2018 according to the NWB files; see
-Known caveats). Not in DANDI 000940: paper participants 1 (P60CS), 18 (TWH129), 19 (TWH138), 20 (P70CS),
-21 (P71CS) and 22 (P76CS); P60CS, TWH129 (P129TWH), P70CS, P71CS and P76CS have Sternberg-task LFP in DANDI 000673
-(NEMAR nm000368, sub-4, sub-33, sub-12, sub-13, sub-16; same code, age and sex).
+Known caveats). The other 6 are not in DANDI 000940.
 
 participants.tsv columns:
   age, sex, species, recording_institution, dandi_subject_id   NWB general/subject and general/institution.
-  lab_patient_code, same_participant_in                         NWB file identifier; links to other releases.
-  paper_participant_id, paper_n_neurons_inside_mtl/_outside_mtl Zheng et al. 2024 Supplementary Table 1. Patient
-                                                                ID, participant ID, age and gender in that table
-                                                                agree with lab_patient_code, dandi_subject_id, age
-                                                                and sex for all 16 participants (mapping proof).
+  paper_participant_id, paper_n_neurons_inside_mtl/_outside_mtl Zheng et al. 2024 Supplementary Table 1.
+                                                                Participant ID, age and gender in that table agree
+                                                                with dandi_subject_id, age and sex for all 16
+                                                                participants.
   diagnosis, implant_type                                       cohort-level facts from the article Methods.
   seizure_onset_zone                                            Daume et al. 2024 (Nature) Supplementary Table S5,
-                                                                for the 9 participants linked to DANDI 000673;
+                                                                where it is reported (9 participants);
                                                                 n/a for the other 7 (Zheng et al. 2022/2024 do
                                                                 not report it).
   recording_year                                                year of NWB session_start_time (as scans.tsv).
@@ -160,16 +160,13 @@ Conversion code: b2dandi_rutishauser_bids.py (iEEG-NEMAR campaign, batch 2), usi
 
 Known caveats
 -------------
-- Recording year: all 16 NWB files state 2018-01-01, whereas DANDI 000673 dates the Sternberg sessions of 7 of
-  the 9 shared patients to 2019 (P61CS, P62CS, P64CS, TWH109, TWH110, TWH113) or 2020 (P65CS). In
+- Recording year: all 16 NWB files state 2018-01-01, whereas another public release
+  gives 2019 or 2020 for 7 of the participants. In
   participants.tsv recording_year is n/a for those 7; for the others the 2018 value is kept as released (unverified).
-- Numbering: Zheng et al. 2022 (Supplementary Table 2) numbers TWH113 as 8 and P62CS as 9; Zheng et al. 2024 and
-  this release use 8 = P62CS and 9 = TWH113. Use lab_patient_code to match the 2022 single-neuron release
-  (DANDI 000207).
+- Numbering: Zheng et al. 2022 (Supplementary Table 2) numbers two of the patients differently from Zheng et al. 2024
+  and this release.
 - stimCategory values 0/1/2 versus the NWB description 1/2/3 (see Events); the LFP anti-aliasing filter and
   whether spike interpolation was applied are not documented (see Signal); the movie clips are not distributed.
-- One code (TWH116 here, P116TWH in DANDI 000673) has a different age and sex in the two releases and is not
-  linked.
 
 How to load
 -----------
@@ -190,3 +187,7 @@ Provenance of the 2026-10-07 metadata enrichment
 Zheng et al. 2024 Supplementary Information (Supplementary Table 1); Zheng et al. 2022 Nat Neurosci
 Supplementary Information (Supplementary Table 2); Daume et al. 2024 Nature Supplementary Information
 (Supplementary Table S5, doi:10.1038/s41586-024-07309-z); the release itself (channels.tsv, scans.tsv).
+
+## Amplitude check: sub-2 and sub-8 (version 1.0.3)
+
+sub-2 and sub-8 (the two FAILs of the 2026-10-18 amplitude check): every channel is marked `bad` in channels.tsv with a `status_description`. Their stored values come unchanged from the DANDI NWB (`acquisition/LFPs`, unit volts, conversion 1e-6, i.e. µV, as for every participant), but the series are not LFP: robust SD after a 1 Hz high-pass 0.055 µV (sub-2) and 0.11 µV (sub-8) against 11-50 µV in the other 14 participants, and their power spectra rise with frequency (sub-2 median power 4.6e-6 at 1-4 Hz vs 5.2e-5 µV^2/Hz at 70-99 Hz) instead of falling (sub-12: 69 vs 0.12). Another recording of the same kind of signal from these two patients is 100-200x larger. This ratio is not a power of ten, so this is not a unit error; the two series look derived from the 300-3000 Hz spike band (the electrode table's `filtering` column) rather than from the broadband signal. They are kept exactly as released. A few single channels of other participants (e.g. the first channel of sub-9, sub-10, sub-16, robust SD about 0.5 µV) are also very small; they are not flagged here. Evidence files: fix1019 `out/pubamp/` (Voyager Jobs ieeg-f19-pa-*, 19 Oct 2026).
